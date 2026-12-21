@@ -7,6 +7,10 @@ An Android VPN client built on the official open-source **WireGuard** tunnel lib
 | **Auto-rotate** | Cycles through all your server configs and changes the IP every **20 seconds** (10 / 20 / 30 / 60s selectable). |
 | **Location** | Lets you pick one server/location from your list and stay connected to it. |
 
+> ### 🧪 Alpha testing — `v0.1.0-alpha01`
+> This project is in **alpha**. Grab the test APK from the [**Releases page**](https://github.com/Samujalphukan228/ip-rotator/releases), install it on an Android 8.0+ phone (allow *Install unknown apps* when asked), and try both modes.
+> Please report bugs with the [Bug report template](https://github.com/Samujalphukan228/ip-rotator/issues/new/choose). See [CHANGELOG.md](CHANGELOG.md) for what's new and known limitations.
+
 Everything in this project is free: the app is open source and the servers are free-tier VMs running WireGuard.
 
 ```
@@ -55,7 +59,13 @@ You need one small VM per IP/location. Each server = one IP + one location.
 
 ---
 
-## Part 2 — Build the app
+## Part 2 — Install or build the app
+
+### Install the alpha APK (no build needed)
+
+Download the latest alpha APK from [Releases](https://github.com/Samujalphukan228/ip-rotator/releases) and open it on your phone (allow installing from unknown sources). Alpha builds are debug-signed and require Android 8.0+ (API 26).
+
+### Build it yourself
 
 Requires **Android Studio** (free) and an Android **8.0+ (API 26)** phone/emulator.
 
@@ -150,6 +160,7 @@ iprotator/
 ## Tech notes
 
 - Android app: Kotlin, Jetpack Compose (Material 3), minSdk 26, targetSdk 34.
+- Current version: `0.1.0-alpha01` (alpha testing). Release tags `v*-alpha*`, `v*-beta*`, `v*-rc*` are automatically published as GitHub pre-releases by `.github/workflows/release.yml`.
 - VPN engine: [`com.wireguard.android:tunnel`](https://mvnrepository.com/artifact/com.wireguard.android/tunnel) (official WireGuard LLC library, Go userspace implementation, Apache-2.0).
 - Rotation uses GoBackend's `setState(tunnel, UP, config)` which automatically tears down the previous tunnel; a foreground service (`specialUse` type on Android 14+) keeps the timer alive.
 - This is a personal-use tool. You are responsible for following your provider's acceptable-use rules and local laws; rapidly changing IPs can trigger captchas and fraud checks on some services.
